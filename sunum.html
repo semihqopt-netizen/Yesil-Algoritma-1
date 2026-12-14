@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENERGUARD AI — COP31 Hackathon Sunumu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0b0f19;
+      color: #f8fafc;
+      line-height: 1.6;
+      padding: 32px 16px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: linear-gradient(90deg, #0f172a, #1e293b, #064e3b);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+    header h1 { color: #38bdf8; font-size: 2.1rem; margin-bottom: 8px; }
+    header p { color: #cbd5e1; font-size: 1.05rem; }
+    .slide {
+      background: linear-gradient(135deg, #172035, #0f172a);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 26px 30px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .slide h2 { color: #38bdf8; font-size: 1.45rem; margin-bottom: 12px; }
+    .slide p { color: #e2e8f0; margin-bottom: 12px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .metric-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .metric-box strong { display: block; color: #34d399; font-size: 1.25rem; }
+    .metric-box span { color: #94a3b8; font-size: 0.85rem; }
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ ENERGUARD AI</h1>
+      <p>COP31 Eylem Gündemi Uyumlu | Bağlam Duyarlı Akıllı Enerji & Karbon Komuta Merkezi</p>
+    </header>
+
+    <section class="slide">
+      <span class="badge">SLAYT 1 / 5 — GİRİŞ</span>
+      <h2>Bağlamı Anlar, Gürültüyü Eler — Doğru Bağlam, Sıfır Yanlış Alarm</h2>
+      <p>
+        ENERGUARD AI, okul ve kamu binalarındaki enerji tüketimindeki doğal hava ve takvim dalgalanmalarını
+        ayırarak yanlış alarmları azaltan, bağlam duyarlı bir erken uyarı ve karar destek sistemidir.
+      </p>
+    </section>
+
+    <section class="slide">
+      <span class="badge">SLAYT 2 / 5 — PROBLEM VE KANITLAR</span>
+      <h2>14.287 Saatlik Gerçek Bina Verisinden Elde Edilen Kanıtlar</h2>
+      <p>
+        Dış sıcaklık, hafta sonu ve resmi tatil bağlamları göz ardı edildiğinde normal iklimlendirme artışları
+        israf sanılırken, mesai dışı gerçek enerji kaçakları gözden kaçar.
+      </p>
+      <div class="metrics">
+        <div class="metric-box"><strong>14.287 Saat</strong><span>BDG2 Gerçek Eğitim Binası Verisi</span></div>
+        <div class="metric-box"><strong>134 Kayıt</strong><span>Doğal İklim Artışı Olarak Ayıklandı</span></div>
+        <div class="metric-box"><strong>57 Kritik Olay</strong><span>Gerçek Mesai Dışı İsraf Yakalandı</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <span class="badge">SLAYT 3 / 5 — AMAÇ, ÇÖZÜM VE MANTIK</span>
+      <h2>İstatistiksel Gece Eşiği (&mu; + 2&sigma;) ve Açıklanabilir Karar Desteği</h2>
+      <p>
+        Sistem önce saatlik beklenen baz çizgisini kurar, gece <strong>22:00–06:00</strong> arasındaki eşiği izler ve
+        sıcaklık bağlam filtresiyle (10°C altı / 27°C üstü iklim yükü) gerçek israfı ayıklar. Her kayıtta
+        <em>"Neden Böyle Oldu?"</em> gerekçesini sunarak son kararı insana bırakır.
+      </p>
+    </section>
+
+    <section class="slide">
+      <span class="badge">SLAYT 4 / 5 — VERİ ANALİZİ</span>
+      <h2>Sıcaklık Korelasyonu ve Saatlik Tüketim Profili</h2>
+      <p>
+        Dış ortam sıcaklığı ile tüketim ilişkisinde özellikle <strong>20–32°C</strong> bandındaki yayılım, yüksek
+        tüketimin tek başına israf olmadığını kanıtlar. Saatlik profilde ise <strong>sabah 10:00 zirvesi</strong>,
+        <strong>gece 04:00–05:00 dip noktası</strong> ve hafta sonu atıl baz yükü net biçimde izlenir.
+      </p>
+    </section>
+
+    <section class="slide">
+      <span class="badge">SLAYT 5 / 5 — HEDEF KİTLE VE KULLANIM ALANLARI</span>
+      <h2>Ölçeklenebilir Etki ve Karar Simülasyonu</h2>
+      <p>
+        <strong>Hedef Kitle:</strong> Okul ve kampüs yönetimleri, belediye/kamu teknik ekipleri ve sürdürülebilirlik kulüpleri.<br />
+        <strong>Kullanım Alanları:</strong> Gece, hafta sonu ve resmi tatil izleme; 1–250 bina arası tasarruf simülasyonu;
+        sıfır donanım maliyetiyle yanlış alarm azaltma ve indirilebilir teknik eylem raporları.
+      </p>
+    </section>
+
+    <footer>
+      ENERGUARD AI Ekibi — COP31 Hackathon Prototip Sunumu
+    </footer>
+  </div>
+</body>
+</html>
