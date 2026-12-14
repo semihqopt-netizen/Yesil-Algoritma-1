@@ -1,0 +1,27 @@
+
+# ENERGUARD AI — Problem, COP31 Bağlantısı ve Mimari Özet
+
+## Proje Adı
+ENERGUARD AI (Komut Satırı / CLI Tabanlı Tahmin, Açıklama ve Tasarruf Karar Destek Sistemi)
+
+## Problem Cümlesi
+Okul, kampüs ve kamu binalarında elektrik tüketimi; doluluk yoğunluğu, ders/mesai takvimi ve hava koşullarından bağımsız biçimde devam etmekte, bu durum mesai dışı saatlerde ve hafta sonlarında fark edilmeyen baz yük israfına, maliyet artışına ve kaçınılabilir karbon emisyonuna yol açmaktadır.
+
+## Hedef Kullanıcı
+Okul yöneticileri, tesis/teknik sorumluları ve belediye/kamu binalarının enerji birimleri.
+
+## COP31 ve Temiz Enerji Bağlantısı
+Temiz enerji dönüşümünde yalnızca yeni üretim kapasitesi kurmak yeterli değildir; mevcut temiz enerjinin binalarda boşa harcanmaması en hızlı ve en düşük maliyetli iklim adımıdır. ENERGUARD AI, israfı geç fark etmek yerine erken aşamada tahmin eder, nedenini açıklar ve önlenen her kWh için karbon etkisini gösterir.
+
+## Kullanıcı Hikâyeleri
+- Bir okul yöneticisi olarak, mesai dışı saatlerde ve hafta sonlarında binada gereksiz tüketim olup olmadığını net görmek istiyorum; böylece israfı önleyip bütçeyi koruyabilirim.
+- Bir tesis sorumlusu olarak, tüketim artışının soğuk hava veya okul etkinliği gibi meşru bir durumdan mı yoksa gerçek bir israftan mı kaynaklandığını ayırt etmek istiyorum; böylece yanlış alarmlara vakit kaybetmem.
+- Bir kamu enerji uzmanı olarak, gece veya hafta sonu baz yük azaltıldığında tahmini kaç kWh enerji ve kaç kg CO2 tasarrufu sağlanacağını simüle etmek istiyorum; böylece kararları somut senaryolarla planlayabilirim.
+
+## 3 Özel Teknik Yaklaşım
+1. Bağlam ve Yanlış Alarm Filtresi: Sıcaklık, hafta sonu/tatil ve özel etkinlik bağlamını birlikte değerlendirerek meşru tüketim artışlarını israftan ayırır.
+2. EWS, EEP ve CO2 Değerlendirme Çekirdeği: 0-100 arası Energy Waste Score (EWS), Energy Efficiency Potential (EEP) ve önlenebilir CO2 göstergesiyle israf riskini ve iklim etkisini ölçer.
+3. What-If Varsayımlı Simülasyon: Senaryolara göre tahmini kWh, maliyet ve CO2 etkisini, "varsayıma dayalı simülasyon" etiketiyle şeffaf şekilde sunar.
+
+## Zorunlu Şeffaflık Notu
+Simülasyonla üretilen tüm tasarruf ve emisyon azaltım rakamları gerçek saha ölçümü değil; varsayıma dayalı simülasyon çıktısıdır.

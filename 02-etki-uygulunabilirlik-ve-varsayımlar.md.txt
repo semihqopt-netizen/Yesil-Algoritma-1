@@ -1,0 +1,20 @@
+
+# ENERGUARD AI — Etki, Uygulanabilirlik ve Varsayımlar
+
+## Sahada Nasıl Uygulanır?
+ENERGUARD AI, ek sensör veya pahalı donanım gerektirmeden mevcut saatlik tüketim ve sıcaklık verileriyle adım adım devreye alınabilen bir karar destek sistemidir.
+- Veri aktarımı: Mevcut tüketim ve sıcaklık kayıtları ortak CSV şemasına göre sisteme alınır.
+- Erken uyarı ve açıklama: Hafta içi/hafta sonu, gece-gündüz ve sıcaklık örüntülerine göre olağandışı sapmalar tespit edilip nedeni açıklanır.
+- İnsan onaylı karar: Sistem otomatik güç kesmez; tesis veya okul yönetimine karar destek bilgisi sunar.
+
+## Ölçeklenebilirlik
+- Tek bir okul binasından başlayıp ilçe/kurum binalarına ve belediye/kamu ölçeğine yayılabilir.
+- Ortak veri şeması korundunda farklı binalar aynı mantıkla karşılaştırılabilir.
+
+## What-If Senaryoları
+- Gece baz yük azaltımı
+- Hafta sonu tasarruf modu
+- Zamanlama ve iklimlendirme düzenlemesi
+
+## Şeffaflık Notu
+Simülasyonla üretilen tüm enerji, maliyet ve CO2 tasarruf rakamları gerçek saha ölçümü değil; varsayıma dayalı simülasyon çıktısıdır.

@@ -1,0 +1,19 @@
+# ENERGUARD AI — Ekip Koordinasyonu ve Ortak Veri Şeması
+
+## Ekip Rolleri ve Sorumluluklar
+- 1. Kişi (Veri ve Analiz): Açık enerji ve hava durumu veri setini hazırlamak, tüketim örüntülerini ve anomalileri incelemek, referans yöntemle (baseline) hata metriklerini (MAE/RMSE) hesaplamak.
+- 2. Kişi (Algoritma ve CLI): EWS, EEP ve CO2 formüllerini kodlamak, bağlam ve yanlış alarm filtresini ve What-If senaryolarını çalıştıran CLI aracını geliştirmek.
+- 3. Kişi (İklim Etkisi, Sunum ve Sorumlu YZ): Problem ve COP31 çerçevesini, etki ve varsayım dokümanını, 3 dakikalık sunum akışını, jüri savunma kılavuzunu ve Sorumlu YZ beyanı ile Prompt Book dokümanını yönetmek.
+
+## Ortak CSV Sütun Şeması
+Tüm ekip üyelerinin aynı formatta çalışabilmesi için temel veri şeması aşağıdaki gibidir:
+- timestamp (YYYY-MM-DD HH:MM:SS)
+- consumption_kwh (kWh)
+- temperature (°C)
+- is_weekend (0 veya 1)
+- is_holiday (0 veya 1)
+- is_special_event (0 veya 1 — opsiyonel bağlam sütunu)
+
+## Koordinasyon ve Veri Uyum Kuralları
+- Zaman serisi verileri saatlik veya düzenli zaman adımlarına göre hizalanır; eksik ya da hatalı satırlar analiz öncesinde kayıt altına alınır.
+- Model ve CLI çıktıları bu ortak şemadaki sütun isimleriyle uyumlu şekilde üretilir ve ara kontrollerde ekip içinde ortaklaştırılır.
