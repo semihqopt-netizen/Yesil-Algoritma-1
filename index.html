@@ -9,3 +9,241 @@
   <p>Sunum açılıyor... Açılmazsa <a href="ENERGUARD%20AI.pdf">buraya tıklayın</a>.</p>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENERGUARD AI — Enerji & Karbon Komuta Merkezi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0b0f19; color: #f8fafc; line-height: 1.5; padding: 24px 16px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(90deg, #0f172a, #1e293b, #064e3b);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 16px; padding: 24px 28px; margin-bottom: 20px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .hero h1 { color: #38bdf8; font-size: 1.8rem; margin-bottom: 4px; }
+    .hero p { color: #cbd5e1; font-size: 0.95rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      background: #0284c7; color: #fff; text-decoration: none; padding: 10px 16px;
+      border-radius: 10px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer;
+    }
+    .btn.green { background: #059669; }
+    .btn.outline { background: rgba(15, 23, 42, 0.8); border: 1px solid #38bdf8; color: #38bdf8; }
+    .controls {
+      background: #111827; border: 1px solid #1f2937; border-radius: 14px;
+      padding: 18px 22px; margin-bottom: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px;
+    }
+    .control-item label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; font-weight: 600; }
+    .control-item select, .control-item input[type="range"] { width: 100%; }
+    select { background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 10px; border-radius: 8px; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; margin-bottom: 20px;
+    }
+    .kpi {
+      background: linear-gradient(135deg, #172035, #0f172a);
+      border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 16px;
+    }
+    .kpi span { font-size: 0.8rem; color: #94a3b8; display: block; }
+    .kpi strong { font-size: 1.5rem; color: #34d399; display: block; margin: 4px 0; }
+    .kpi small { font-size: 0.78rem; color: #cbd5e1; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155;
+      padding: 9px 16px; border-radius: 10px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+    .panel {
+      display: none; background: #111827; border: 1px solid #1f2937;
+      border-radius: 14px; padding: 22px; margin-bottom: 20px;
+    }
+    .panel.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+    .card h3 { color: #38bdf8; margin-bottom: 10px; font-size: 1.1rem; }
+    img { width: 100%; border-radius: 10px; border: 1px solid #334155; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; }
+    th { color: #38bdf8; }
+    .badge-red { background: rgba(239, 68, 68, 0.2); color: #f87171; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .badge-green { background: rgba(16, 185, 129, 0.2); color: #34d399; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>⚡ ENERGUARD AI</h1>
+        <p>COP31 Eylem Gündemi Uyumlu | Bağlam Duyarlı Akıllı Enerji & Karbon Komuta Merkezi</p>
+      </div>
+      <div class="btn-group">
+        <a class="btn green" href="ENERGUARD%20AI.pdf" target="_blank">📊 Sunumu Aç (PDF)</a>
+        <a class="btn outline" href="https://github.com/semihqopt-netizen/Yesil-Algoritma-1" target="_blank">💻 GitHub Kaynak Kodları</a>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-item">
+        <label>🏫 Analiz Edilen Okul Binası</label>
+        <select id="schoolSelect" onchange="updateDashboard()">
+          <option value="okul1">Okul 1 — Panther_education_Misty (14.287 Saat)</option>
+          <option value="okul2">Okul 2 — Panther_education_Violet (14.274 Saat)</option>
+        </select>
+      </div>
+      <div class="control-item">
+        <label>🎯 Kapalı Saat Tasarruf Hedefi: <span id="targetVal">20</span>%</label>
+        <input type="range" id="targetRange" min="5" max="60" value="20" oninput="updateDashboard()" />
+      </div>
+      <div class="control-item">
+        <label>🏘️ Ölçekleme Simülasyonu: <span id="buildingVal">1</span> Okul</label>
+        <input type="range" id="buildingRange" min="1" max="250" value="1" oninput="updateDashboard()" />
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <span>EWS Enerji İsraf Puanı</span>
+        <strong id="kpiEws">74 / 100</strong>
+        <small id="kpiGrade">Eko-Kulüp Karnesi: C (İyileştirilmeli)</small>
+      </div>
+      <div class="kpi">
+        <span>Gece Kritik Eşiği (&mu; + 2&sigma;)</span>
+        <strong id="kpiThresh">41.80 kWh</strong>
+        <small id="kpiEvents">57 Gerçek Mesai Dışı İsraf</small>
+      </div>
+      <div class="kpi">
+        <span>Yıllık Enerji Tasarrufu</span>
+        <strong id="kpiKwh">29.400 kWh</strong>
+        <small>Kapalı saat baz yük optimizasyonu</small>
+      </div>
+      <div class="kpi">
+        <span>Önlenen Karbon & Ağaç Eşdeğeri</span>
+        <strong id="kpiCo2">12.94 Ton CO₂</strong>
+        <small id="kpiTrees">🌳 588 Yetişkin Ağaç / Yıl</small>
+      </div>
+      <div class="kpi">
+        <span>Yıllık Bütçe Kazancı</span>
+        <strong id="kpiTl">132.300 TL</strong>
+        <small>4.50 TL / kWh referans tarife</small>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('tab1', this)">📊 Veri Analizi & Grafikler</button>
+      <button class="tab-btn" onclick="showTab('tab2', this)">🛡️ Bağlam Filtresi & Eylem Raporu</button>
+      <button class="tab-btn" onclick="showTab('tab3', this)">📑 Sunum & Proje Dosyaları</button>
+    </div>
+
+    <div id="tab1" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Saatlik Tüketim Profili (Hafta İçi vs Hafta Sonu)</h3>
+          <p style="font-size:0.88rem;color:#cbd5e1;">Sabah 10:00 zirvesi ve gece 04:00–05:00 dip noktasına rağmen hafta sonu baz yükü neredeyse hafta içi kadar yüksek kalmaktadır.</p>
+          <img src="grafik1_saatlik_profil.png" alt="Saatlik Profil Grafiği" />
+        </div>
+        <div class="card">
+          <h3>Dış Ortam Sıcaklığı & Elektrik Tüketimi İlişkisi</h3>
+          <p style="font-size:0.88rem;color:#cbd5e1;">10°C altı (ısıtma) ve 27°C üstü (soğutma) doğal iklim yükleri bağlam filtresiyle ayıklanarak yanlış alarmlar önlenir.</p>
+          <img src="grafik2_sicaklik_tuketim.png" alt="Sıcaklık Tüketim Grafiği" />
+        </div>
+      </div>
+    </div>
+
+    <div id="tab2" class="panel">
+      <div class="card">
+        <h3>Bağlam Filtresi Karar Karşılaştırması</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Kayıt Senaryosu</th>
+              <th>Dış Sıcaklık</th>
+              <th>Zaman Bağlamı</th>
+              <th>Sistem Kararı</th>
+              <th>Neden Böyle Oldu? / Önerilen Aksiyon</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2017-01-14 03:00 (44.2 kWh)</td>
+              <td>24.5 °C</td>
+              <td>Gece / Hafta Sonu</td>
+              <td><span class="badge-red">Kritik İsraf</span></td>
+              <td>Hava ılıman olmasına rağmen gece baz yükü &mu;+2&sigma; eşiğini aştı → Zamanlayıcı ve ana şalter kontrolü.</td>
+            </tr>
+            <tr>
+              <td>2017-07-22 14:00 (48.9 kWh)</td>
+              <td>33.8 °C</td>
+              <td>Sıcak Hava Dalgası</td>
+              <td><span class="badge-green">Doğal İklim Yükü</span></td>
+              <td>Dış sıcaklık 27°C üzerinde olduğu için zorunlu soğutma tüketimi yanlış alarm olarak elendi (134 kayıt).</td>
+            </tr>
+            <tr>
+              <td>2017-02-05 01:00 (43.1 kWh)</td>
+              <td>19.0 °C</td>
+              <td>Resmi Tatil / Gece</td>
+              <td><span class="badge-red">Kritik İsraf</span></td>
+              <td>Tatil gününde bina boşken açık unutulan aydınlatma/standby yükü → Eko-Kulüp gece devriye listesine eklendi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab3" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3>📊 Jüri Sunum Dosyası</h3>
+          <p style="font-size:0.9rem;color:#cbd5e1;margin-bottom:12px;">5 slaytlık COP31 hackathon proje sunumunu tam ekran PDF olarak görüntüleyin.</p>
+          <a class="btn green" href="ENERGUARD%20AI.pdf" target="_blank">ENERGUARD AI.pdf Aç</a>
+        </div>
+        <div class="card">
+          <h3>⚙️ Teknik Kodlar & Prompt Book</h3>
+          <p style="font-size:0.9rem;color:#cbd5e1;margin-bottom:12px;">Python veri hazırlama, istatistiksel eşik algoritması ve yapay zekâ kullanım günlüğü.</p>
+          <a class="btn" href="https://github.com/semihqopt-netizen/Yesil-Algoritma-1/blob/main/PROMPT_BOOK.md" target="_blank">PROMPT_BOOK.md</a>
+          <a class="btn outline" href="https://github.com/semihqopt-netizen/Yesil-Algoritma-1/blob/main/app.py" target="_blank">app.py</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      okul1: { ews: 74, grade: "C (İyileştirilmeli)", thresh: "41.80 kWh", events: "57 Gerçek Mesai Dışı İsraf (134 İklim Kaydı Elendi)", baseSave: 29400 },
+      okul2: { ews: 81, grade: "D (Acil Müdahale)", thresh: "178.40 kWh", events: "64 Gerçek Mesai Dışı İsraf (149 İklim Kaydı Elendi)", baseSave: 130100 }
+    };
+    function updateDashboard() {
+      const s = data[document.getElementById('schoolSelect').value];
+      const target = Number(document.getElementById('targetRange').value);
+      const bCount = Number(document.getElementById('buildingRange').value);
+      document.getElementById('targetVal').textContent = target;
+      document.getElementById('buildingVal').textContent = bCount;
+
+      const totalKwh = Math.round(s.baseSave * (target / 20) * bCount);
+      const co2Ton = (totalKwh * 0.44 / 1000).toFixed(2);
+      const trees = Math.round((totalKwh * 0.44) / 22);
+      const tl = Math.round(totalKwh * 4.5);
+
+      document.getElementById('kpiEws').textContent = s.ews + " / 100";
+      document.getElementById('kpiGrade').textContent = "Eko-Kulüp Karnesi: " + s.grade;
+      document.getElementById('kpiThresh').textContent = s.thresh;
+      document.getElementById('kpiEvents').textContent = s.events;
+      document.getElementById('kpiKwh').textContent = totalKwh.toLocaleString('tr-TR') + " kWh";
+      document.getElementById('kpiCo2').textContent = co2Ton + " Ton CO₂";
+      document.getElementById('kpiTrees').textContent = "🌳 " + trees.toLocaleString('tr-TR') + " Yetişkin Ağaç / Yıl";
+      document.getElementById('kpiTl').textContent = tl.toLocaleString('tr-TR') + " TL";
+    }
+    function showTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    updateDashboard();
+  </script>
+</body>
+</html>
